@@ -1,0 +1,20 @@
+
+
+{
+    "companyId": "aa9f1001-ec4d-4bda-8e31-62d386b816d4",
+    "prefix": "",
+    "draft": {
+        "title": "",
+        "role": "",
+        "duration": 0,
+        "experience_level": "",
+        "seniority": "Intern",
+        "interviewCategory": "technical",
+        "question_mode": "DIRECT",
+        "feedbackType": "ASK",
+        "visibility": "PUBLIC",
+        "org_type": "company",
+        "departmentIds": [],
+        "programIds": []
+    }
+}
