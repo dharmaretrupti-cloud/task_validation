@@ -1,18 +1,16 @@
-import os
+
 import requests
 import json
-from dotenv import load_dotenv
 
-load_dotenv()
-
-ACEINT_TOKEN = os.getenv("ACEINT_TOKEN")
-
-INTERVIEW_PLAN_URL = os.getenv("INTERVIEW_PLAN_URL")
-
+from utils.config import (
+    ACEINT_TOKEN,
+    INTERVIEW_PLAN_URL
+)
 
 
 def build_payload(role, experience, duration):
-    with open("payload.json","r") as file:
+
+    with open("payload.json", "r") as file:
         payload = json.load(file)
 
     payload["draft"]["title"] = role
@@ -22,20 +20,17 @@ def build_payload(role, experience, duration):
 
     return payload
 
+
 def generate_topics(role, experience, duration):
 
-    token = os.getenv("ACEINT_TOKEN")
-
     payload = build_payload(
-         role,
-         experience,
-         duration
+        role,
+        experience,
+        duration
     )
 
-    # header provide additional information required for the API to process the request correctly.
-
     headers = {
-        "Authorization": f"Bearer {token}",
+        "Authorization": f"Bearer {ACEINT_TOKEN}",
         "Content-Type": "application/json",
         "Accept": "application/json",
         "Origin": "https://test-workspace.aceint.ai",
@@ -55,6 +50,7 @@ def generate_topics(role, experience, duration):
     )
 
     if response.status_code != 200:
+
         raise RuntimeError(
             f"API Error {response.status_code}: {response.text}"
         )

@@ -1,45 +1,51 @@
-from services.aceint_service import generate_topics
-
-from services.validation_service import (
-    validate_topics
-)
+from services.validation_service import validate_topics
 
 
-def main():
+choice = input("Do you want to generate the topic? (y/n): ")
 
-    role = input(
-        "Enter Role: "
+
+if choice.lower() == "y":
+
+    role = input("Enter role: ")
+    experience = input("Enter experience: ")
+    duration = input("Enter interview duration: ")
+
+
+    # Dummy/sample result
+    # Replace this with your actual generated result
+    result = {
+        "data": {
+            "dimensions": [
+                {
+                    "subtopics": [
+                        {"name": "Python Basics"},
+                        {"name": "OOP"},
+                        {"name": "FastAPI"}
+                    ]
+                }
+            ]
+        }
+    }
+
+
+    response = validate_topics(
+        result=result,
+        role=role,
+        experience=experience,
+        duration=duration
     )
 
-    experience = input(
-        "Enter Experience Level: "
-    )
+    print("\nValidation Result:\n")
+    print(response)
 
-    duration = int(
-        input(
-            "Enter Interview Duration: "
-        )
-    )
-
-    result = generate_topics(
-        role,
-        experience,
-        duration
-    )
-
-    validation = validate_topics(
-        result,
-        role,
-        experience,
-        duration
-    )
-
-    print("\n==========================")
-    print("VALIDATION RESULT")
-    print("==========================\n")
-
-    print(validation)
+    with open("validation_output.txt", "w", encoding="utf-8") as file:
+        file.write(response)
 
 
-if __name__ == "__main__":
-    main()
+    print("\nOutput saved to validation_output.txt")
+
+
+
+
+else:
+    print("Topic generation cancelled.")
